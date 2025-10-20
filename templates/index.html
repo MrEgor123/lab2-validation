@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>ЛР2: проверка на клиенте и сервере</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; max-width: 880px; margin: 24px auto; padding: 0 12px; }
+    h1 { margin-bottom: 8px; }
+    form { display: grid; gap: 12px; }
+    .row { display: grid; grid-template-columns: 180px 1fr; gap: 12px; align-items: start; }
+    input, select, button { padding: 8px; font-size: 14px; }
+    .error { color: #c62828; font-size: 13px; }
+    .ok { color: #1b5e20; font-size: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .hint { font-size: 12px; color: #607d8b; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .card { border: 1px solid #e0e0e0; border-radius: 10px; padding: 16px; }
+  </style>
+</head>
+<body>
+  <h1>ЛР №2 — проверка данных</h1>
+  <p class="hint">клиентская проверка: через HTML5-атрибуты и JS; серверная проверка: через FastAPI + Pydantic</p>
+
+  <div class="card">
+    <form id="productForm" novalidate>
+      <div class="row">
+        <label for="name">name*</label>
+        <div class="field">
+          <input id="name" name="name" type="text" minlength="3" maxlength="60" required
+                 pattern="^[A-Za-z0-9 '\-]{3,60}$" placeholder="MacBook Pro 14'">
+          <div class="hint">3–60 символов; буквы/цифры/пробел/'/-</div>
+          <div class="error" id="err-name"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="price">price*</label>
+        <div class="field">
+          <input id="price" name="price" type="number" step="0.01" min="1" max="100000" required placeholder="1999.99">
+          <div class="hint">от 1 до 100000; не более 2 знаков после запятой</div>
+          <div class="error" id="err-price"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="category">category*</label>
+        <div class="field">
+          <select id="category" name="category" required>
+            <option value="">— select —</option>
+            <option value="electronics">electronics</option>
+            <option value="books">books</option>
+            <option value="fashion">fashion</option>
+            <option value="home">home</option>
+            <option value="other">other</option>
+          </select>
+          <div class="error" id="err-category"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="sku">sku*</label>
+        <div class="field">
+          <input id="sku" name="sku" type="text" required pattern="^[A-Z0-9\-]{4,12}$" placeholder="MBP-14">
+          <div class="hint">только A–Z, 0–9, «-», длина 4–12</div>
+          <div class="error" id="err-sku"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="release_date">release_date*</label>
+        <div class="field">
+          <input id="release_date" name="release_date" type="date" required>
+          <div class="hint">не позже сегодняшней даты</div>
+          <div class="error" id="err-release_date"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <label for="rating">rating (optional)</label>
+        <div class="field">
+          <input id="rating" name="rating" type="number" step="1" min="1" max="5" placeholder="5">
+          <div class="hint">целое 1..5</div>
+          <div class="error" id="err-rating"></div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div></div>
+        <div class="grid2">
+          <button type="button" id="btnBad">отрицательный тест</button>
+          <button type="submit">отправить</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <div></div>
+        <div>
+          <div id="serverStatus" class=""></div>
+        </div>
+      </div>
+    </form>
+  </div>
+
+  <script src="/static/validate.js"></script>
+</body>
+</html>
